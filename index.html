@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Аромастанции ZAUM: интернет-магазин, Wildberries, Ozon, Яндекс Маркет, поддержка и сотрудничество.">
+<meta property="og:title" content="zaum — аромастанции">
+<meta property="og:description" content="Аромат действует раньше, чем ты успеваешь о нём подумать">
+<meta property="og:image" content="photo.webp">
+<title>zaum — аромастанции</title>
+<style>
+  :root {
+    --bg: #f3f1ee;
+    --ink: #1c1b1a;
+    --muted: #7a766f;
+    --card: #ffffff;
+    --line: #e4e0da;
+    --accent: #1c1b1a;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.4;
+    padding: calc(28px + env(safe-area-inset-top, 0px)) 18px calc(40px + env(safe-area-inset-bottom, 0px));
+  }
+  .page { max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+  /* логотип и фото: замени фон на свои картинки (background-image: url(logo.webp) и т.д.) */
+  .logo {
+    width: 120px; height: 36px;
+    margin-bottom: 20px;
+    font-weight: 800; font-size: 28px; letter-spacing: .12em;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 26px;
+    background: linear-gradient(160deg, #d9d3ca 0%, #bfb7aa 55%, #a79f92 100%);
+    background-size: cover; background-position: center;
+    margin-bottom: 26px;
+  }
+
+  h1 {
+    font-size: 24px; line-height: 1.25; font-weight: 700;
+    text-align: center; letter-spacing: -.01em;
+    margin-bottom: 24px;
+  }
+
+  .group-title {
+    align-self: flex-start;
+    font-size: 14px; color: var(--muted);
+    margin: 26px 0 10px 4px;
+  }
+
+  .link {
+    display: flex; align-items: center; gap: 12px;
+    width: 100%;
+    padding: 16px 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: inherit; text-decoration: none;
+    margin-bottom: 10px;
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .link:hover { border-color: var(--ink); }
+  .link:active { transform: scale(.985); }
+  .link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  .link b { font-weight: 600; font-size: 16px; display: block; }
+  .link small { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .link .arrow { margin-left: auto; color: var(--muted); font-size: 18px; }
+
+  .link.main { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .link.main small, .link.main .arrow { color: rgba(255,255,255,.7); }
+
+  .badge {
+    flex: none;
+    width: 38px; height: 38px;
+    border-radius: 11px;
+    background: var(--bg);
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 13px;
+  }
+
+  footer {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 13px; color: var(--muted);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <div class="logo" role="img" aria-label="zaum">zaum</div>
+    <div class="photo" role="img" aria-label="Аромастанция ZAUM в интерьере"></div>
+
+    <h1>Аромат действует раньше,<br>чем ты успеваешь о нём подумать</h1>
+
+    <a class="link main" href="https://zaum.store/?utm_source=inst&utm_medium=osnova">
+      <span><b>Интернет-магазин</b><small>zaum.store · доставка и гарантия</small></span>
+      <span class="arrow">→</span>
+    </a>
+
+    <div class="group-title">Маркетплейсы</div>
+    <a class="link" href="https://wwwwildberiesshop.mobz.link/bi9">
+      <span class="badge">WB</span><b>Магазин на Wildberries</b><span class="arrow">→</span>
+    </a>
+    <a class="link" href="https://ozon.onelink.me/SNMZ/k41igs45">
+      <span class="badge">OZ</span><b>Магазин на Ozon</b><span class="arrow">→</span>
+    </a>
+    <a class="link" href="https://market.yandex.ru/business--zaum3/216851464">
+      <span class="badge">ЯМ</span><b>Магазин на Яндекс Маркете</b><span class="arrow">→</span>
+    </a>
+
+    <div class="group-title">Связаться</div>
+    <a class="link" href="https://t.me/zaumbrandbot">
+      <span><b>Поддержка</b><small>бот в Telegram · вопросы по заказу</small></span><span class="arrow">→</span>
+    </a>
+    <a class="link" href="https://t.me/zaumcorp">
+      <span><b>Для бизнеса</b><small>отели, офисы, салоны</small></span><span class="arrow">→</span>
+    </a>
+    <a class="link" href="https://forms.gle/VggaSxCsbfWwSXg27">
+      <span><b>Стать креатором ZAUM</b><small>анкета · снимаем контент вместе</small></span><span class="arrow">→</span>
+    </a>
+
+    <footer>
+      первая аромастанция в России<br>
+      гарантия 3 года · бесплатная доставка до ПВЗ
+    </footer>
+  </main>
+</body>
+</html>
