@@ -1,354 +1,422 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Майнкрафт-тумбочки ручной работы</title>
-    <link rel="icon" href="./mineworldru.ico" type="тип-файла">
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #14161f;
-            --card: #1f2330;
-            --text: #f3f3f3;
-            --muted: #9aa0b4;
-            --accent: #5dd16b;
-            color-scheme: dark;
-            box-sizing: border-box;
-            padding-top: env(safe-area-inset-top, 0px);
-            padding-bottom: env(safe-area-inset-bottom, 0px)
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Майнкрафт-тумбочки ручной работы</title>
+  <link rel="icon" href="./mineworldru.ico" type="тип-файла">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+        rel="stylesheet">
 
-        * {
-            box-sizing: border-box
-        }
+  <!-- update the version number as needed -->
+  <script defer src="/__/firebase/13.4.0/firebase-app-compat.js"></script>
+  <!-- include only the Firebase features as you need -->
+  <script defer src="/__/firebase/13.4.0/firebase-auth-compat.js"></script>
+  <script defer src="/__/firebase/13.4.0/firebase-database-compat.js"></script>
+  <script defer src="/__/firebase/13.4.0/firebase-firestore-compat.js"></script>
+  <script defer src="/__/firebase/13.4.0/firebase-functions-compat.js"></script>
+  <script defer src="/__/firebase/13.4.0/firebase-messaging-compat.js"></script>
+  <script defer src="/__/firebase/13.4.0/firebase-storage-compat.js"></script>
+  <script defer src="/__/firebase/13.4.0/firebase-analytics-compat.js"></script>
+  <script defer src="/__/firebase/13.4.0/firebase-remote-config-compat.js"></script>
+  <script defer src="/__/firebase/13.4.0/firebase-performance-compat.js"></script>
+  <!--
+    initialize the SDK after all desired features are loaded, set useEmulator to false
+    to avoid connecting the SDK to running emulators.
+  -->
+  <script defer src="/__/firebase/init.js?useEmulator=true"></script>
 
-        html,
-        body {
-            position: relative;
-            height: 100%;
-            scroll-behavior: smooth;
-        }
+  <style>
+    :root {
+      --bg: #14161f;
+      --card: #1f2330;
+      --text: #f3f3f3;
+      --muted: #9aa0b4;
+      --accent: #5dd16b;
+      color-scheme: dark;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
 
-        html {
-            background: var(--sky1);
-            overflow-x: hidden;
-        }
+    * {
+      box-sizing: border-box
+    }
 
-        body {
-            width: 100%;
-            margin: 0;
-            background: transparent;
-            color: var(--text);
-            font-family: system-ui, -apple-system, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
-            font-weight: normal;
-            overflow-x: hidden;
-            overflow-y: scroll;
-        }
+    html,
+    body {
+      position: relative;
+      height: 100%;
+      scroll-behavior: smooth;
+    }
 
-        header {
-            text-align: center;
-            padding: 0 20px;
-            margin: 20px 0 40px;
-        }
+    html {
+      background: var(--sky1);
+      overflow-x: hidden;
+    }
 
-        h1 {
-            font-family: 'Press Start 2P', monospace;
-            font-size: clamp(18px, 5vw, 32px);
-            line-height: 1.4;
-            margin: 0 0 12px
-        }
+    body {
+      width: 100%;
+      margin: 0;
+      background: transparent;
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      font-weight: normal;
+      overflow-x: hidden;
+      overflow-y: scroll;
+    }
 
-        header p {
-            color: var(--muted);
-            margin: 0
-        }
+    header {
+      text-align: center;
+      padding: 0 20px;
+      margin: 20px 0 40px;
+    }
 
-        .grid {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            row-gap: 24px;
-            padding: 0 20px;
-            width: 100%;
-            max-width: 600px;
-        }
+    h1 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(18px, 5vw, 32px);
+      line-height: 1.4;
+      margin: 0 0 12px
+    }
 
-        .card {
-            display: block;
-            text-decoration: none;
-            color: inherit;
-            width: 100%;
-            background: var(--card);
-            border: 3px solid #000;
-            border-radius: 6px;
-            padding: 24px;
-            text-align: center;
-            box-shadow: 6px 6px 0 #000;
-            transition: transform .15s, box-shadow .15s
-        }
+    header p {
+      color: var(--muted);
+      margin: 0
+    }
 
+    .grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      row-gap: 24px;
+      padding: 0 20px;
+      width: 100%;
+      max-width: 600px;
+    }
 
-        .image-wrapper {
-            height: 200px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            perspective: 700px
-        }
-
-        .image {
-            object-fit: contain;
-            max-width: 100%;
-            width: 100%;
-            max-height: 100%;
-            height: 100%;
-            object-position: center;
-        }
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      width: 100%;
+      background: var(--card);
+      border: 3px solid #000;
+      border-radius: 6px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 6px 6px 0 #000;
+      transition: transform .15s, box-shadow .15s
+    }
 
 
-        h2 {
-            font-family: 'Press Start 2P', monospace;
-            font-size: 16px;
-            margin: 8px 0 10px
-        }
+    .image-wrapper {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 700px
+    }
 
-        .card p {
-            color: var(--muted);
-            font-size: 14px;
-            margin: 0 0 18px
-        }
+    .image {
+      object-fit: contain;
+      max-width: 100%;
+      width: 100%;
+      max-height: 100%;
+      height: 100%;
+      object-position: center;
+    }
 
-        .btn {
-            display: inline-block;
-            font-family: 'Press Start 2P', monospace;
-            font-size: 12px;
-            background: #2b563c;
-            color: white;
-            padding: 14px 18px;
-            border: 3px solid #000;
-            box-shadow: 3px 3px 0 #000
-        }
 
-        :root {
-            --sky1: #0b1030;
-            --sky2: #2b2f6e;
-            --h1: #1d4a2e;
-            --h2: #256b3a;
-            --cloud: .18;
-            --star: 1;
-            --bri: .7
-        }
+    h2 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 16px;
+      margin: 8px 0 10px
+    }
 
-        h1, header p {
-            color: #fff;
-            text-shadow: 3px 3px 0 #000
-        }
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 18px
+    }
 
-        .px {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            overflow: hidden;
-            pointer-events: none
-        }
+    .btn {
+      display: inline-block;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 12px;
+      background: #2b563c;
+      color: white;
+      padding: 14px 18px;
+      border: 3px solid #000;
+      box-shadow: 3px 3px 0 #000
+    }
 
-        .px > * {
-            position: absolute;
-            will-change: transform
-        }
+    :root {
+      --sky1: #0b1030;
+      --sky2: #2b2f6e;
+      --h1: #1d4a2e;
+      --h2: #256b3a;
+      --cloud: .18;
+      --star: 1;
+      --bri: .7
+    }
 
-        .sky {
-            inset: 0;
-            background: linear-gradient(var(--sky1), var(--sky2))
-        }
+    h1, header p {
+      color: #fff;
+      text-shadow: 3px 3px 0 #000
+    }
 
-        .stars {
-            top: 6vh;
-            left: 10%;
-            width: 4px;
-            height: 4px;
-            background: #fff;
-            opacity: var(--star);
-            box-shadow: 60px 40px #fff, 160px 10px #fff, 260px 70px #fff, 340px 20px #fff, 420px 90px #fff, 520px 30px #fff, 610px 80px #fff, 90px 120px #fff, 220px 150px #fff, 480px 140px #fff, 700px 20px #fff, 760px 110px #fff
-        }
+    .px {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none
+    }
 
-        .cloud {
-            width: 20px;
-            height: 20px;
-            background: #fff;
-            opacity: var(--cloud);
-            box-shadow: 20px 0 #fff, 40px 0 #fff, 0 20px #fff, 20px 20px #fff,
-            40px 20px #fff, 60px 20px #fff, 80px 20px #fff, -20px 20px #fff;
-            transform: scale(2.2);
-            animation: cloud-drift linear infinite;
-        }
+    .px > * {
+      position: absolute;
+      will-change: transform
+    }
 
-        @keyframes cloud-drift {
-            from {
-                transform: translateX(100vw) scale(2.2);
-            }
-            to {
-                transform: translateX(-120px) scale(2.2);
-            }
-        }
+    .sky {
+      inset: 0;
+      background: linear-gradient(var(--sky1), var(--sky2))
+    }
 
-        .hill {
-            left: 0;
-            right: 0;
-            height: 220vh;
-            filter: brightness(var(--bri))
-        }
+    .stars {
+      top: 6vh;
+      left: 10%;
+      width: 4px;
+      height: 4px;
+      background: #fff;
+      opacity: var(--star);
+      box-shadow: 60px 40px #fff, 160px 10px #fff, 260px 70px #fff, 340px 20px #fff, 420px 90px #fff, 520px 30px #fff, 610px 80px #fff, 90px 120px #fff, 220px 150px #fff, 480px 140px #fff, 700px 20px #fff, 760px 110px #fff
+    }
 
-        .hill.far {
-            top: 52vh;
-            background: var(--h1);
-            clip-path: polygon(0 50px, 12% 50px, 12% 20px, 28% 20px, 28% 60px, 45% 60px, 45% 0, 60% 0, 60% 40px, 80% 40px, 80% 10px, 100% 10px, 100% 100%, 0 100%)
-        }
+    .cloud {
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      opacity: var(--cloud);
+      box-shadow: 20px 0 #fff, 40px 0 #fff, 0 20px #fff, 20px 20px #fff,
+      40px 20px #fff, 60px 20px #fff, 80px 20px #fff, -20px 20px #fff;
+      transform: scale(2.2);
+      animation: cloud-drift linear infinite;
+    }
 
-        .hill.mid {
-            top: 64vh;
-            background: var(--h2);
-            clip-path: polygon(0 30px, 18% 30px, 18% 60px, 35% 60px, 35% 10px, 55% 10px, 55% 50px, 72% 50px, 72% 0, 90% 0, 90% 40px, 100% 40px, 100% 100%, 0 100%)
-        }
+    @keyframes cloud-drift {
+      from {
+        transform: translateX(100vw) scale(2.2);
+      }
+      to {
+        transform: translateX(-120px) scale(2.2);
+      }
+    }
 
-        .hill.near {
-            top: 80vh;
-            background: linear-gradient(#5dbb3f 0 22px, transparent 22px), repeating-conic-gradient(#7a4f2a 0 25%, #6a4222 0 50%) 0 0/40px 40px;
-            clip-path: polygon(0 20px, 22% 20px, 22% 0, 40% 0, 40% 30px, 66% 30px, 66% 10px, 85% 10px, 85% 40px, 100% 40px, 100% 100%, 0 100%)
-        }
+    .hill {
+      left: 0;
+      right: 0;
+      height: 220vh;
+      filter: brightness(var(--bri))
+    }
 
-        footer {
-            width: 100%;
-            max-width: 860px;
-            align-self: center;
-            padding: 0 20px;
-            margin: 40px 0 60px;
-        }
+    .hill.far {
+      top: 52vh;
+      background: var(--h1);
+      clip-path: polygon(0 50px, 12% 50px, 12% 20px, 28% 20px, 28% 60px, 45% 60px, 45% 0, 60% 0, 60% 40px, 80% 40px, 80% 10px, 100% 10px, 100% 100%, 0 100%)
+    }
 
-        .dock {
-            background: var(--card);
-            border: 3px solid #000;
-            box-shadow: 6px 6px 0 #000;
-            border-radius: 6px;
-            padding: 24px
-        }
+    .hill.mid {
+      top: 64vh;
+      background: var(--h2);
+      clip-path: polygon(0 30px, 18% 30px, 18% 60px, 35% 60px, 35% 10px, 55% 10px, 55% 50px, 72% 50px, 72% 0, 90% 0, 90% 40px, 100% 40px, 100% 100%, 0 100%)
+    }
 
-        .dock h3 {
-            font-family: 'Press Start 2P', monospace;
-            font-size: 12px;
-            margin: 0 0 12px
-        }
+    .hill.near {
+      top: 80vh;
+      background: linear-gradient(#5dbb3f 0 22px, transparent 22px), repeating-conic-gradient(#7a4f2a 0 25%, #6a4222 0 50%) 0 0/40px 40px;
+      clip-path: polygon(0 20px, 22% 20px, 22% 0, 40% 0, 40% 30px, 66% 30px, 66% 10px, 85% 10px, 85% 40px, 100% 40px, 100% 100%, 0 100%)
+    }
 
-        .dock h3:not(:first-child) {
-            margin-top: 22px
-        }
+    footer {
+      width: 100%;
+      max-width: 600px;
+      align-self: center;
+      padding: 0 20px;
+      margin: 40px 0 60px;
+    }
 
-        .links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px
-        }
+    .dock {
+      background: var(--card);
+      border: 3px solid #000;
+      box-shadow: 6px 6px 0 #000;
+      border-radius: 6px;
+      padding: 24px
+    }
 
-        .lnk {
-            width: 100%;
-            text-decoration: none;
-            display: inline-block;
-            font-family: 'Press Start 2P', monospace;
-            font-size: 12px;
-            color: white;
-            padding: 14px 18px;
-            border: 3px solid #000;
-            box-shadow: 3px 3px 0 #000
-        }
+    .dock h3 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 12px;
+      margin: 0 0 12px
+    }
 
-        .lnk.av {
-            background: #2b563c;
-            color: white;
-        }
+    .dock h3:not(:first-child) {
+      margin-top: 22px
+    }
 
-        .lnk.tg {
-            background: #229ed9
-        }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px
+    }
 
-        .lnk.yt {
-            background: #FF0000;
-        }
+    .lnk {
+      width: 100%;
+      text-decoration: none;
+      display: inline-block;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 12px;
+      color: white;
+      padding: 14px 18px;
+      border: 3px solid #000;
+      box-shadow: 3px 3px 0 #000
+    }
 
-        .lnk.inst {
-            background: #ffc273;
-        }
+    .lnk.av {
+      background: #2b563c;
+      color: white;
+    }
 
-        .lnk.tk {
-            background: #181818;
-        }
+    .lnk.tg {
+      background: #229ed9
+    }
 
-        .copy {
-            text-align: center;
-            color: #fff;
-            font-size: 14px;
-            margin: 30px 0 0
-        }
-    </style>
+    .lnk.yt {
+      background: #FF0000;
+    }
+
+    .lnk.inst {
+      background: #ffc273;
+    }
+
+    .lnk.tk {
+      background: #181818;
+    }
+
+    .copy {
+      text-align: center;
+      color: #fff;
+      font-size: 14px;
+      margin: 30px 0 0
+    }
+  </style>
 </head>
 <body>
+<body>
 <div class="px" aria-hidden="true">
-    <div class="sky"></div>
-    <div class="stars" ></div>
-    <div class="cloud" style="top:14vh; left:8%;  animation-duration: 40s; animation-delay: -5s;"></div>
-    <div class="cloud" style="top:30vh; left:82%; animation-duration: 55s; animation-delay: -30s;"></div>
-    <div class="hill far"></div>
-    <div class="hill mid"></div>
-    <div class="hill near"></div>
+  <div class="sky"></div>
+  <div class="stars"></div>
+  <div class="cloud"
+       style="top:14vh; left:8%;  animation-duration: 40s; animation-delay: -5s;"></div>
+  <div class="cloud"
+       style="top:30vh; left:82%; animation-duration: 55s; animation-delay: -30s;"></div>
+  <div class="hill far"></div>
+  <div class="hill mid"></div>
+  <div class="hill near"></div>
 </div>
 <header>
-    <h1>mineworldru</h1>
-    <p>Делаю вручную. Полноценная мебель, а не игрушка.</p>
+  <h1>mineworldru</h1>
+  <p>Делаю вручную. Полноценная мебель, а не игрушка.</p>
 </header>
 
 <main class="grid">
-    <a class="card" href="https://www.avito.ru/sankt-peterburg/tovary_dlya_detey_i_igrushki/sunduk_minecraft_ruchnaya_rabota_40x40x40_sm_7414534804" target="_blank" rel="noopener">
-        <div class="image-wrapper">
-            <img class="image" src="images/chest.png" alt="Сундук" />
-        </div>
-        <h2>Сундук</h2>
-        <p>Тумбочка-сундук с замком</p>
-        <span class="btn" aria-label="Купить сундук майнкрафт">купить</span>
-    </a>
+  <a class="card"
+     href="https://www.avito.ru/sankt-peterburg/tovary_dlya_detey_i_igrushki/sunduk_minecraft_ruchnaya_rabota_40x40x40_sm_7414534804"
+     target="_blank" rel="noopener">
+    <div class="image-wrapper">
+      <img class="image" src="images/chest.png" alt="Сундук"/>
+    </div>
+    <h2>Сундук</h2>
+    <p>Тумбочка-сундук с замком</p>
+    <span class="btn" aria-label="Купить сундук майнкрафт">купить</span>
+  </a>
 
-    <a class="card" href="https://www.avito.ru/sankt-peterburg/tovary_dlya_detey_i_igrushki/sunduk_pechka_minecraft_40x40x40_sm_7670554596" target="_blank" rel="noopener">
-        <div class="image-wrapper">
-            <img class="image" src="images/oven.png" alt="Печка" />
-        </div>
-        <h2>Печка</h2>
-        <p>Тумбочка-печка</p>
-        <span class="btn" aria-label="Купить печка майнкрафт">купить</span>
-    </a>
+  <a class="card"
+     href="https://www.avito.ru/sankt-peterburg/tovary_dlya_detey_i_igrushki/sunduk_pechka_minecraft_40x40x40_sm_7670554596"
+     target="_blank" rel="noopener">
+    <div class="image-wrapper">
+      <img class="image" src="images/oven.png" alt="Печка"/>
+    </div>
+    <h2>Печка</h2>
+    <p>Тумбочка-печка</p>
+    <span class="btn" aria-label="Купить печка майнкрафт">купить</span>
+  </a>
 </main>
 
 <footer>
-    <div class="dock">
-        <h3>Где купить</h3>
-        <div class="links">
-            <a class="lnk av" href="https://bit.ly/493bThC" target="_blank" rel="noopener">Авито</a>
-        </div>
-        <h3>Связаться</h3>
-        <div class="links">
-            <a class="lnk tg" href="https://t.me/zeroWiNNeR" target="_blank" rel="noopener">Telegram</a>
-        </div>
-        <h3>Соцсети</h3>
-        <div class="links">
-            <a class="lnk tk" href="https://www.tiktok.com/@mineworldru?_r=1" target="_blank" rel="noopener">TikTok</a>
-            <a class="lnk inst" href="https://www.instagram.com/mineworldru/" target="_blank" rel="noopener">Instagram</a>
-            <a class="lnk yt" href="https://www.youtube.com/@mineworld-ru" target="_blank" rel="noopener">YouTube</a>
-        </div>
+  <div class="dock">
+    <h3>Где купить</h3>
+    <div class="links">
+      <a class="lnk av" href="https://bit.ly/493bThC" target="_blank" rel="noopener">Авито</a>
     </div>
-    <p class="copy">Сделано вручную с любовью к пикселям</p>
+    <h3>Связаться</h3>
+    <div class="links">
+      <a class="lnk tg" href="https://t.me/zeroWiNNeR" target="_blank" rel="noopener">Telegram</a>
+    </div>
+    <h3>Соцсети</h3>
+    <div class="links">
+      <a class="lnk tk" href="https://www.tiktok.com/@mineworldru?_r=1" target="_blank"
+         rel="noopener">TikTok</a>
+      <a class="lnk inst" href="https://www.instagram.com/mineworldru/" target="_blank"
+         rel="noopener">Instagram</a>
+      <a class="lnk yt" href="https://www.youtube.com/@mineworld-ru" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </div>
+  <p class="copy">Сделано вручную с любовью к пикселям</p>
 </footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const loadEl = document.querySelector('#load');
+    // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+    // // The Firebase SDK is initialized and available here!
+    //
+    // firebase.auth().onAuthStateChanged(user => { });
+    // firebase.database().ref('/path/to/ref').on('value', snapshot => { });
+    // firebase.firestore().doc('/foo/bar').get().then(() => { });
+    // firebase.functions().httpsCallable('yourFunction')().then(() => { });
+    // firebase.messaging().requestPermission().then(() => { });
+    // firebase.storage().ref('/path/to/ref').getDownloadURL().then(() => { });
+    // firebase.analytics(); // call to activate
+    // firebase.analytics().logEvent('tutorial_completed');
+    // firebase.performance(); // call to activate
+    //
+    // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+
+    try {
+      let app = firebase.app();
+      let features = [
+        'auth',
+        'database',
+        'firestore',
+        'functions',
+        'messaging',
+        'storage',
+        'analytics',
+        'remoteConfig',
+        'performance',
+      ].filter(feature => typeof app[feature] === 'function');
+      loadEl.textContent = `Firebase SDK loaded with ${features.join(', ')}`;
+    } catch (e) {
+      console.error(e);
+      loadEl.textContent = 'Error loading the Firebase SDK, check the console.';
+    }
+  });
+</script>
 </body>
 </html>
